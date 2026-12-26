@@ -1,0 +1,22 @@
+[project]
+name = "cacheguard"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["langgraph>=1,<2", "langchain>=1,<2", "langchain-ollama>=1,<2", "typer>=0.16,<1", "rich>=13", "streamlit>=1.45,<2", "pydantic>=2,<3"]
+
+[project.scripts]
+cacheguard = "cacheguard.cli:main"
+cacheguard-mcp = "cacheguard.mcp_server:main"
+
+[project.optional-dependencies]
+mcp = ["mcp>=1,<2"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
