@@ -1,0 +1,6 @@
+#!/bin/sh
+cdpath=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+export PYTHONPATH="$cdpath/src${PYTHONPATH:+:$PYTHONPATH}"
+interpreter="$cdpath/.venv/bin/python"
+[ -x "$interpreter" ] || interpreter=python3.13
+exec "${PYTHON:-$interpreter}" -m cacheguard.cli "$@"
